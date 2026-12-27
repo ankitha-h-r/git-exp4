@@ -1,0 +1,66 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct day
+{
+    char name[20];
+    int date;
+    char activity[50];
+};
+
+struct day *planner;
+
+/* Create weekly planner */
+void create()
+{
+    planner = (struct day *)malloc(7 * sizeof(struct day));
+}
+
+/* Read details */
+void read()
+{
+    int i;
+
+    for (i = 0; i < 7; i++)
+    {
+        printf("\nEnter details for day %d\n", i + 1);
+
+        printf("Day name: ");
+        scanf("%s", planner[i].name);
+
+        printf("Date: ");
+        scanf("%d", &planner[i].date);
+
+        printf("Activity: ");
+        scanf(" %[^\n]", planner[i].activity);
+    }
+}
+
+/* Display weekly planner */
+void display()
+{
+    int i;
+
+    printf("\n----- WEEKLY PLANNER -----\n");
+
+    for (i = 0; i < 7; i++)
+    {
+        printf("\nDay : %s", planner[i].name);
+        printf("\nDate : %d", planner[i].date);
+        printf("\nActivity : %s\n", planner[i].activity);
+    }
+}
+
+int main()
+{
+    create();
+    read();
+    display();
+
+    free(planner);
+
+    return 0;
+}
+
+
