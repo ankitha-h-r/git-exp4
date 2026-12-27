@@ -1,0 +1,108 @@
+2) 
+#include <stdio.h>
+#include <stdlib.h>
+
+void push(char **stack, int *top, int n)
+{
+    if (*top == n - 1)
+    {
+        printf("Stack Overflow\n");
+    }
+    else
+    {
+        ++(*top);
+
+        printf("Enter webpage: ");
+        scanf(" %[^\n]", stack[*top]);
+
+        printf("Webpage pushed successfully\n");
+    }
+}
+
+void pop(char **stack, int *top)
+{
+    if (*top == -1)
+    {
+        printf("Stack Underflow\n");
+    }
+    else
+    {
+        printf("Recently visited webpage: %s\n", stack[*top]);
+
+        (*top)--;
+    }
+}
+
+void display(char **stack, int top)
+{
+    int i;
+
+    if (top == -1)
+    {
+        printf("Stack is Empty\n");
+    }
+    else
+    {
+        printf("Browsing History:\n");
+
+        for (i = top; i >= 0; i--)
+        {
+            printf("%s\n", stack[i]);
+        }
+    }
+}
+
+int main()
+{
+    int n, top = -1, choice, i;
+    char **stack;
+
+    printf("Enter the number of webpages to store: ");
+    scanf("%d", &n);
+
+    stack = (char **)malloc(n * sizeof(char *));
+
+    for (i = 0; i < n; i++)
+    {
+        stack[i] = (char *)malloc(100 * sizeof(char));
+    }
+
+    while (1)
+    {
+        printf("\n--- Browser History ---\n");
+        printf("1. Push Webpage\n");
+        printf("2. Pop Webpage\n");
+        printf("3. Display History\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                push(stack, &top, n);
+                break;
+
+            case 2:
+                pop(stack, &top);
+                break;
+
+            case 3:
+                display(stack, top);
+                break;
+
+            case 4:
+                for (i = 0; i < n; i++)
+                {
+                    free(stack[i]);
+                }
+
+                free(stack);
+                return 0;
+
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+}
