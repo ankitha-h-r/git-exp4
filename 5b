@@ -1,0 +1,236 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct node
+{
+    char song[30];
+    struct node *prev;
+    struct node *next;
+};
+
+struct node *head = NULL;
+struct node *tail = NULL;
+
+/* Insert at end */
+void insertEnd(char song[])
+{
+    struct node *newnode;
+
+    newnode = (struct node *)malloc(sizeof(struct node));
+    strcpy(newnode->song, song);
+    newnode->next = NULL;
+    newnode->prev = NULL;
+
+    if (head == NULL)
+    {
+        head = tail = newnode;
+    }
+    else
+    {
+        tail->next = newnode;
+        newnode->prev = tail;
+        tail = newnode;
+    }
+}
+
+/* Insert at front */
+void insertFront(char song[])
+{
+    struct node *newnode;
+
+    newnode = (struct node *)malloc(sizeof(struct node));
+    strcpy(newnode->song, song);
+    newnode->prev = NULL;
+    newnode->next = head;
+
+    if (head == NULL)
+    {
+        head = tail = newnode;
+    }
+    else
+    {
+        head->prev = newnode;
+        head = newnode;
+    }
+}
+
+/* Delete at end */
+void deleteEnd()
+{
+    struct node *temp;
+
+    if (head == NULL)
+    {
+        printf("Playlist is empty\n");
+        return;
+    }
+
+    temp = tail;
+
+    if (head == tail)
+    {
+        head = tail = NULL;
+    }
+    else
+    {
+        tail = tail->prev;
+        tail->next = NULL;
+    }
+
+    free(temp);
+}
+
+/* Delete at front */
+void deleteFront()
+{
+    struct node *temp;
+
+    if (head == NULL)
+    {
+        printf("Playlist is empty\n");
+        return;
+    }
+
+    temp = head;
+
+    if (head == tail)
+    {
+        head = tail = NULL;
+    }
+    else
+    {
+        head = head->next;
+        head->prev = NULL;
+    }
+
+    free(temp);
+}
+
+/* Display forward and count */
+void display()
+{
+    struct node *temp = head;
+    int count = 0;
+
+    if (head == NULL)
+    {
+        printf("Playlist is empty\n");
+        return;
+    }
+
+    while (temp != NULL)
+    {
+        printf("%s\n", temp->song);
+        count++;
+        temp = temp->next;
+    }
+
+    printf("Number of songs = %d\n", count);
+}
+
+/* Forward traversal */
+void forward()
+{
+    struct node *temp = head;
+
+    while (temp != NULL)
+    {
+        printf("%s ", temp->song);
+        temp = temp->next;
+    }
+
+    printf("\n");
+}
+
+/* Backward traversal */
+void backward()
+{
+    struct node *temp = tail;
+
+    while (temp != NULL)
+    {
+        printf("%s ", temp->song);
+        temp = temp->prev;
+    }
+
+    printf("\n");
+}
+
+int main()
+{
+    int n, i, choice;
+    char song[30];
+
+    printf("Enter number of songs: ");
+    scanf("%d", &n);
+
+    /* Create N songs */
+    for (i = 0; i < n; i++)
+    {
+        printf("Enter song: ");
+        scanf("%s", song);
+        insertEnd(song);
+    }
+
+    do
+    {
+        printf("\n1. Display and Count");
+        printf("\n2. Insert at End");
+        printf("\n3. Delete at End");
+        printf("\n4. Insert at Front");
+        printf("\n5. Delete at Front");
+        printf("\n6. Forward");
+        printf("\n7. Backward");
+        printf("\n8. Exit");
+
+        printf("\nEnter choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                display();
+                break;
+
+            case 2:
+                printf("Enter song: ");
+                scanf("%s", song);
+                insertEnd(song);
+                break;
+
+            case 3:
+                deleteEnd();
+                break;
+
+            case 4:
+                printf("Enter song: ");
+                scanf("%s", song);
+                insertFront(song);
+                break;
+
+            case 5:
+                deleteFront();
+                break;
+
+            case 6:
+                forward();
+                break;
+
+            case 7:
+                backward();
+                break;
+
+            case 8:
+                printf("Exit\n");
+                break;
+
+            default:
+                printf("Invalid choice\n");
+        }
+
+    } while (choice != 8);
+
+    return 0;
+}
+
