@@ -1,0 +1,109 @@
+3)
+#include <stdio.h>
+#include <stdlib.h>
+
+int *queue;
+int front = 0, rear = 0, count = 0;
+int capacity;
+
+void enqueue()
+{
+    int ticket;
+
+    if (count == capacity)
+    {
+        printf("Queue Overflow!\n");
+        return;
+    }
+
+    printf("Enter ticket number: ");
+    scanf("%d", &ticket);
+
+    queue[rear] = ticket;
+    rear = (rear + 1) % capacity;
+    count++;
+
+    printf("Call added.\n");
+}
+
+void dequeue()
+{
+    if (count == 0)
+    {
+        printf("Queue Underflow!\n");
+        return;
+    }
+
+    printf("Call %d is served.\n", queue[front]);
+
+    front = (front + 1) % capacity;
+    count--;
+}
+
+void display()
+{
+    int i;
+
+    if (count == 0)
+    {
+        printf("Queue is empty.\n");
+        return;
+    }
+
+    printf("Waiting calls: ");
+
+    for (i = 0; i < count; i++)
+        printf("%d ", queue[(front + i) % capacity]);
+
+    printf("\n");
+}
+
+int main()
+{
+    int choice;
+
+    printf("Enter queue capacity: ");
+    scanf("%d", &capacity);
+
+    queue = (int *)malloc(capacity * sizeof(int));
+
+    if (queue == NULL)
+    {
+        printf("Memory allocation failed!\n");
+        return 1;
+    }
+
+    while (1)
+    {
+        printf("\n1. Enqueue");
+        printf("\n2. Dequeue");
+        printf("\n3. Display");
+        printf("\n4. Exit");
+
+        printf("\nEnter choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                enqueue();
+                break;
+
+            case 2:
+                dequeue();
+                break;
+
+            case 3:
+                display();
+                break;
+
+            case 4:
+                free(queue);
+                return 0;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+}
+
