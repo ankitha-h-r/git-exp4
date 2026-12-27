@@ -1,0 +1,181 @@
+4)
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int id;
+    char name[30];
+    struct Node *next;
+};
+
+struct Node *head = NULL;
+
+/* Insert a patient at the front */
+void insertFront() {
+    struct Node *newNode;
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+
+    printf("Enter Patient ID: ");
+    scanf("%d", &newNode->id);
+
+    printf("Enter Patient Name: ");
+    scanf("%s", newNode->name);
+
+    newNode->next = head;
+    head = newNode;
+
+    printf("Patient inserted at front.\n");
+}
+
+/* Insert a patient at the end */
+void insertEnd() {
+    struct Node *newNode, *temp;
+    newNode = (struct Node *)malloc(sizeof(struct Node));
+
+    printf("Enter Patient ID: ");
+    scanf("%d", &newNode->id);
+
+    printf("Enter Patient Name: ");
+    scanf("%s", newNode->name);
+
+    newNode->next = NULL;
+
+    if (head == NULL) {
+        head = newNode;
+    } else {
+        temp = head;
+        while (temp->next != NULL) {
+            temp = temp->next;
+        }
+        temp->next = newNode;
+    }
+
+    printf("Patient inserted at end.\n");
+}
+
+/* Delete a patient from the front */
+void deleteFront() {
+    struct Node *temp;
+
+    if (head == NULL) {
+        printf("List is empty!\n");
+        return;
+    }
+
+    temp = head;
+    head = head->next;
+    free(temp);
+
+    printf("First patient record deleted.\n");
+}
+
+/* Delete a patient from the end */
+void deleteEnd() {
+    struct Node *temp, *prev;
+
+    if (head == NULL) {
+        printf("List is empty!\n");
+        return;
+    }
+
+    temp = head;
+    prev = NULL;
+
+    while (temp->next != NULL) {
+        prev = temp;
+        temp = temp->next;
+    }
+
+    /* If there is only one node */
+    if (prev == NULL) {
+        head = NULL;
+    } else {
+        prev->next = NULL;
+    }
+
+    free(temp);
+    printf("Last patient record deleted.\n");
+}
+
+/* Display all patient records */
+void display() {
+    struct Node *temp;
+    int count = 0;
+
+    if (head == NULL) {
+        printf("List is empty!\n");
+        return;
+    }
+
+    temp = head;
+    printf("\nPatient Records:\n");
+
+    while (temp != NULL) {
+        printf("ID: %d Name: %s\n", temp->id, temp->name);
+        count++;
+        temp = temp->next;
+    }
+
+    printf("Number of patients: %d\n", count);
+}
+
+/* Main function */
+int main() {
+    int choice, n, i;
+
+    do {
+        printf("\n===== PATIENT RECORD MANAGEMENT =====\n");
+        printf("1. Create\n");
+        printf("2. Display\n");
+        printf("3. Insert End\n");
+        printf("4. Delete End\n");
+        printf("5. Insert Front\n");
+        printf("6. Delete Front\n");
+        printf("7. Exit\n");
+
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                printf("Enter N: ");
+                scanf("%d", &n);
+
+                /* Create patients in the same order entered */
+                for (i = 0; i < n; i++) {
+                    insertEnd();
+                }
+                break;
+
+            case 2:
+                display();
+                break;
+
+            case 3:
+                insertEnd();
+                break;
+
+            case 4:
+                deleteEnd();
+                break;
+
+            case 5:
+                insertFront();
+                break;
+
+            case 6:
+                deleteFront();
+                break;
+
+            case 7:
+                printf("Exiting program...\n");
+                break;
+
+            default:
+                printf("Invalid choice! Please try again.\n");
+        }
+    } while (choice != 7);
+
+    return 0;
+}
+
